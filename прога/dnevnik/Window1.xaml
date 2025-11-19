@@ -1,0 +1,270 @@
+﻿<Window x:Class="dnevnik.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:dnevnik"
+        mc:Ignorable="d"
+        Title="Еженедельное расписание" Height="850" Width="1200"
+        Background="#f8f9fa">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Выбор даты -->
+        <Border Grid.Row="0" 
+                Background="#343a40" 
+                BorderBrush="#dee2e6" 
+                BorderThickness="1" 
+                CornerRadius="8"
+                Padding="15,12"
+                Margin="15,15,15,10">
+            <Border.Effect>
+                <DropShadowEffect ShadowDepth="2" Opacity="0.1" BlurRadius="5"/>
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="Выберите дату недели:" 
+                          FontSize="18"
+                          FontWeight="SemiBold" 
+                          VerticalAlignment="Center" 
+                          Margin="0,0,12,0"
+                          Foreground="White"/>
+                <DatePicker x:Name="date" 
+                           Width="180" 
+                           Height="32"
+                           Background="White"
+                           BorderBrush="#ced4da"
+                           BorderThickness="1"
+                           Padding="8,4"
+                           FontSize="14"
+                           FirstDayOfWeek="Monday" 
+                           DisplayDateEnd="2026-05-30" 
+                           DisplayDateStart="2025-09-01"
+                           SelectedDateChanged="DatePicker_SelectedDateChanged"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Дни недели -->
+        <Grid Grid.Row="1" Margin="15,0,15,15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Понедельник -->
+            <Border Grid.Row="0" Grid.Column="0"
+                    BorderBrush="#dee2e6" 
+                    BorderThickness="1" 
+                    Background="White" 
+                    CornerRadius="8"
+                    Padding="10"
+                    Margin="5">
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="2" Opacity="0.1" BlurRadius="5"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Понедельник" 
+                              FontSize="16"
+                              FontWeight="SemiBold" 
+                              HorizontalAlignment="Center" 
+                              Margin="0,0,0,10"
+                              Foreground="#343a40"/>
+                    <DataGrid x:Name="monday" 
+                             AutoGenerateColumns="True" 
+                             CanUserAddRows="False" 
+                             IsReadOnly="True"
+                             Height="250"
+                             Background="White"
+                             BorderThickness="0"
+                             HeadersVisibility="Column"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Вторник -->
+            <Border Grid.Row="0" Grid.Column="1"
+                    BorderBrush="#dee2e6" 
+                    BorderThickness="1" 
+                    Background="White" 
+                    CornerRadius="8"
+                    Padding="10"
+                    Margin="5">
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="2" Opacity="0.1" BlurRadius="5"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Вторник" 
+                              FontSize="16"
+                              FontWeight="SemiBold" 
+                              HorizontalAlignment="Center" 
+                              Margin="0,0,0,10"
+                              Foreground="#343a40"/>
+                    <DataGrid x:Name="tuesday" 
+                             AutoGenerateColumns="True" 
+                             CanUserAddRows="False" 
+                             IsReadOnly="True"
+                             Height="250"
+                             Background="White"
+                             BorderThickness="0"
+                             HeadersVisibility="Column"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Среда -->
+            <Border Grid.Row="0" Grid.Column="2"
+                    BorderBrush="#dee2e6" 
+                    BorderThickness="1" 
+                    Background="White" 
+                    CornerRadius="8"
+                    Padding="10"
+                    Margin="5">
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="2" Opacity="0.1" BlurRadius="5"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Среда" 
+                              FontSize="16"
+                              FontWeight="SemiBold" 
+                              HorizontalAlignment="Center" 
+                              Margin="0,0,0,10"
+                              Foreground="#343a40"/>
+                    <DataGrid x:Name="wednesday" 
+                             AutoGenerateColumns="True" 
+                             CanUserAddRows="False" 
+                             IsReadOnly="True"
+                             Height="250"
+                             Background="White"
+                             BorderThickness="0"
+                             HeadersVisibility="Column"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Четверг -->
+            <Border Grid.Row="1" Grid.Column="0"
+                    BorderBrush="#dee2e6" 
+                    BorderThickness="1" 
+                    Background="White" 
+                    CornerRadius="8"
+                    Padding="10"
+                    Margin="5">
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="2" Opacity="0.1" BlurRadius="5"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Четверг" 
+                              FontSize="16"
+                              FontWeight="SemiBold" 
+                              HorizontalAlignment="Center" 
+                              Margin="0,0,0,10"
+                              Foreground="#343a40"/>
+                    <DataGrid x:Name="thursday" 
+                             AutoGenerateColumns="True" 
+                             CanUserAddRows="False" 
+                             IsReadOnly="True"
+                             Height="250"
+                             Background="White"
+                             BorderThickness="0"
+                             HeadersVisibility="Column"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Пятница -->
+            <Border Grid.Row="1" Grid.Column="1"
+                    BorderBrush="#dee2e6" 
+                    BorderThickness="1" 
+                    Background="White" 
+                    CornerRadius="8"
+                    Padding="10"
+                    Margin="5">
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="2" Opacity="0.1" BlurRadius="5"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Пятница" 
+                              FontSize="16"
+                              FontWeight="SemiBold" 
+                              HorizontalAlignment="Center" 
+                              Margin="0,0,0,10"
+                              Foreground="#343a40"/>
+                    <DataGrid x:Name="friday" 
+                             AutoGenerateColumns="True" 
+                             CanUserAddRows="False" 
+                             IsReadOnly="True"
+                             Height="250"
+                             Background="White"
+                             BorderThickness="0"
+                             HeadersVisibility="Column"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Суббота -->
+            <Border Grid.Row="1" Grid.Column="2"
+                    BorderBrush="#dee2e6" 
+                    BorderThickness="1" 
+                    Background="White" 
+                    CornerRadius="8"
+                    Padding="10"
+                    Margin="5">
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="2" Opacity="0.1" BlurRadius="5"/>
+                </Border.Effect>
+                <StackPanel>
+                    <TextBlock Text="Суббота" 
+                              FontSize="16"
+                              FontWeight="SemiBold" 
+                              HorizontalAlignment="Center" 
+                              Margin="0,0,0,10"
+                              Foreground="#343a40"/>
+                    <DataGrid x:Name="saturday" 
+                             AutoGenerateColumns="True" 
+                             CanUserAddRows="False" 
+                             IsReadOnly="True"
+                             Height="250"
+                             Background="White"
+                             BorderThickness="0"
+                             HeadersVisibility="Column"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Итоговые результаты -->
+        <Border Grid.Row="2" 
+                Background="White" 
+                BorderBrush="#dee2e6" 
+                BorderThickness="1" 
+                CornerRadius="8"
+                Padding="10"
+                Margin="10,10,10,10">
+            <Border.Effect>
+                <DropShadowEffect ShadowDepth="2" Opacity="0.1" BlurRadius="5"/>
+            </Border.Effect>
+            <StackPanel>
+                <TextBlock Text="Сведения о результатах проведения промежуточной и итоговой аттестации в 2025/2026 учебном году" 
+                          FontSize="16"
+                          FontWeight="SemiBold" 
+                          HorizontalAlignment="Center" 
+                          Margin="0,5,5,5"
+                          Foreground="#343a40"
+                          TextWrapping="Wrap" 
+                          TextAlignment="Center"/>
+                <DataGrid x:Name="Results" 
+                         AutoGenerateColumns="True" 
+                         CanUserAddRows="False" 
+                         IsReadOnly="True"
+                         Height="200"
+                         Background="White"
+                         BorderThickness="0"
+                         HeadersVisibility="Column"
+                         HorizontalAlignment="Stretch"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
